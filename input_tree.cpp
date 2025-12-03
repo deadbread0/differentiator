@@ -1,22 +1,25 @@
-#include "headers/const.h"
 #include "headers/input_tree.h"
 #include "headers/tree_operations.h"
 
+
 char* PutTreeFromFileToBuffer(int size)
 {
-    // assert(error != nullptr);
-
-    // int size = GetSizeOfInputFile(const_filee_name);
     char* buffer = (char*)calloc(size, sizeof(char));//
 
-    // if (!buffer)
-    //     *error = MEMORY_ALLOCATION;
+    if (!buffer)
+    {
+        printf("memory allocation error, try again\n");
+        return nullptr;
+    }
 
-    FILE* filee = fopen(const_filee_name, "r");
+    FILE* filee = fopen("input_and_output_files/input_data", "r");
     buffer = fgets(buffer, size, filee);
 
-    // if (!buffer)
-    //     *error = PROBLEMS_WITH_READING_FILE;
+    if (!buffer)
+    {
+        printf("problems with reading file, try again\n");
+        return nullptr;
+    }
 
     fclose(filee);
     return buffer;
@@ -49,10 +52,8 @@ node_t* ReadNode(int* pos, char* buffer)
         while(buffer[*pos] != ' ')
             (*pos)++;
 
-        // (*pos)++;
         // new_node->data = ReturnDataOfNode(pos, buffer, error);
         DefineTypeAndValueOfNode(pos, buffer, new_node);
-        // (*pos)++;
 
         new_node->left = ReadNode(pos, buffer);
         new_node->right = ReadNode(pos, buffer);
@@ -79,8 +80,11 @@ void DefineTypeAndValueOfNode(int* pos, char* buffer, node_t* node)
 
     char* node_value = (char*)calloc(10, sizeof(char));////
 
-    // if (!node_data)
-    //     *error = MEMORY_ALLOCATION;
+    if (!node_value)
+    {
+        printf("memory allocation error, try again\n");
+        return;
+    }
 
     int i = 0;
 
@@ -90,21 +94,18 @@ void DefineTypeAndValueOfNode(int* pos, char* buffer, node_t* node)
     while(buffer[*pos] != ' ')
     {        
         node_value[i] = buffer[*pos];
-        // printf("-%c-", node_value[i]);
         i++;
         (*pos)++;
     }
 
-    // printf("!%s!\n", node_value);
-
     int amount_of_operations = sizeof(struct_of_operations) / sizeof(struct_of_operations[0]);
     for (int j = 0; j < amount_of_operations; j++)
     {
-        if (strncmp(struct_of_operations[j].op_name, node_value, 10) == 0)
+        if (strncmp(struct_of_operations[j].name, node_value, 10) == 0)
         {
             node->type = OP;
-            (node->value).op_name = struct_of_operations[j].op_name;
-            (node->value).op_num = struct_of_operations[j].op_num;
+            (node->value).op_name = (char*)struct_of_operations[j].name;
+            // (node->value).op_num = struct_of_operations[j].op_num;
             (*pos)++;
             return;
         }
@@ -122,27 +123,5 @@ void DefineTypeAndValueOfNode(int* pos, char* buffer, node_t* node)
     (node->value).op_name = node_value;
     (*pos)++;
     return;
-    // (*pos)++;
-    // return node_data;
 }
-
-// void AddNewElemInDataBase(node_t* node, FILE* filee)
-// {
-//     assert(node != nullptr);
-//     assert(filee != nullptr);
-
-//     fprintf(filee, "(");
-//     fprintf(filee, " \"%s\" ", node->data);
-
-//     if (!node->left && !node->right)
-//         fprintf(filee, "nil nil ");//const nil nil
-        
-//     if (node->left)
-//         AddNewElemInDataBase(node->left, filee);
-        
-//     if (node->right)
-//         AddNewElemInDataBase(node->right, filee);
-        
-//     fprintf(filee, ")");
-// }
 

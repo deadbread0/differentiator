@@ -22,7 +22,12 @@ node_t* MakeNode()
 {
     node_t* new_node = (node_t*)calloc(1, sizeof(node_t));
 
-    // new_node-> = nullptr;
+    if (!new_node)
+    {
+        printf("memory allocation error, try again\n");
+        return nullptr;
+    }
+
     new_node->left = nullptr;
     new_node->right = nullptr;
     new_node->prev = nullptr;
